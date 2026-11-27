@@ -370,8 +370,8 @@ public class UpdateTowns implements Runnable {
                 //CALCULATE FILL COLOUR
                 if (Settings.usingDynamicTownColours()) {
                     //Here we know the server is using town colors. This takes top priority for fill
-                    colorHexCode = town.getMapColorHexCode();              
-                    if(!colorHexCode.isEmpty()) {
+                    colorHexCode = town.getMapColorHexCode();
+                    if(colorHexCode != null && !colorHexCode.isEmpty()) {
                         //If town has a color, use it
                         townFillColorInteger = Integer.parseInt(colorHexCode, 16);
                         townBorderColorInteger = townFillColorInteger;
@@ -386,20 +386,14 @@ public class UpdateTowns implements Runnable {
                 }
 
                 //CALCULATE BORDER COLOR
-                if (Settings.usingDynamicNationColours()) {
-                    //Here we know the server is using nation colors. This takes top priority for border
-                    colorHexCode = town.getNationMapColorHexCode();              
-                    if(colorHexCode != null && !colorHexCode.isEmpty()) {
-                        //If nation has a color, use it
-                        townBorderColorInteger = Integer.parseInt(colorHexCode, 16);                
-                    }                                
-                } else {
-                    //Here we know the server is using town colors
-                    colorHexCode = town.getMapColorHexCode();              
-                    if(!colorHexCode.isEmpty()) {
-                        //If town has a color, use it
-                        townBorderColorInteger = Integer.parseInt(colorHexCode, 16);                
-                    }                
+                //If the server is using nation colors, these take top priority for border
+                colorHexCode = Settings.usingDynamicNationColours() ? town.getNationMapBorderColorHexCode() : null;
+                //Otherwise, e.g. the town has no nation, use the town's border color if the server is using town colors
+                if ((colorHexCode == null || colorHexCode.isEmpty()) && Settings.usingDynamicTownColours()) {
+                    colorHexCode = town.getMapBorderColorHexCode();
+                }
+                if(colorHexCode != null && !colorHexCode.isEmpty()) {
+                    townBorderColorInteger = Integer.parseInt(colorHexCode, 16);
                 }
 
                 //SET FILL COLOR

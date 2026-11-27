@@ -63,10 +63,10 @@ public enum ConfigNodes {
 	DYNAMIC_COLOURS_ROOT("dynamic_colours","","",""),
 	DYNAMIC_COLOURS_TOWN("dynamic_colours.town_colours",
 			"true",
-			"","# Use dynamic nation colors, which are set in-game by individual nations (using /t set mapcolor <colour>)"),
+			"","# Use dynamic town colors, which are set in-game by individual towns (using /t set mapcolor <#hex> and /t set mapbordercolor <#hex>)"),
 	DYNAMIC_COLOURS_NATION("dynamic_colours.nation_colours",
 			"true",
-			"","# Use dynamic nation colors, which are set in-game by individual nations (using /n set mapcolor <colour>)"),
+			"","# Use dynamic nation colors, which are set in-game by individual nations (using /n set mapcolor <#hex> and /n set mapbordercolor <#hex>)"),
 
 	INFOWINDOW_ROOT("infowindow","","",""),
 	INFOWINDOW_TOWN_POPUP("infowindow.town_info_window",
